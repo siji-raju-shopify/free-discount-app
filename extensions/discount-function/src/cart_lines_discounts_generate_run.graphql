@@ -1,0 +1,27 @@
+query CartInput {
+  cart {
+    attribute(key: "ugc_offer") {
+      value
+    }
+
+    buyerIdentity {
+      customer {
+        id
+        hasAnyTag(tags: ["UGC_USED"])
+      }
+    }
+
+    lines {
+      id
+      cost {
+        subtotalAmount {
+          amount
+        }
+      }
+    }
+  }
+
+  discount {
+    discountClasses
+  }
+}
